@@ -1,0 +1,16 @@
+- name: Install ntfs dependencies
+  hosts: server
+  tasks:
+    - name: Install NTFS package
+      ansible.builtin.package:
+        name: fusefs-ntfs
+        state: present
+    - name: Load in the new NTFS kernel module
+      community.general.module:
+        name: fusefs
+        state: present
+    - name: Configure kernel module to load at startup
+      community.general.sysrc:
+        name: kld_list
+        state: value_present
+        value: "fusefs"
